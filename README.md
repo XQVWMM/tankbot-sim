@@ -39,8 +39,6 @@ The project follows the robot design cycle **model → simulate → build → va
 
 
 ## Team
-
-| Name |
 | Jefferson Darren Cendres (lead) |
 | Jeremy Jahja |
 | Nicky Marcellino Kwan |
