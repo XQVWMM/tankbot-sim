@@ -1,6 +1,4 @@
-"""!!! DATA SINTETIS UNTUK MENGUJI KODE SAJA -- BUKAN HASIL UKUR TANKBOT !!!
-Dilarang dikumpulkan sebagai data Bagian D (soal melarang data Bagian D yang dikarang).
-Dipakai notebook hanya jika data/tankbot_raw.csv belum ada (mode DEMO)."""
+"""!!! DATA SINTETIS UNTUK MENGUJI KODE SAJA -- BUKAN HASIL UKUR TANKBOT !!!"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import numpy as np
