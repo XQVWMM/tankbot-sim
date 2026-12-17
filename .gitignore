@@ -1,0 +1,8 @@
+__pycache__/
+*.md
+*.mp4
+*.docx
+sim/hasil_v02_pelan/
+A1_Tim_Kode1.ipynb
+A1_Tim_Kode_hasil_eksekusi.ipynb
+build_notebook.py
