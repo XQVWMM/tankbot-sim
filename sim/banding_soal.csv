@@ -1,0 +1,5 @@
+besaran,nyata_rerata,nyata_s,n,ci95_bawah,ci95_atas,python_b1,gazebo,selisih_python,selisih_gazebo,python_di_ci,gazebo_di_ci
+"Sisi pada 3 m, trim 0 (cm)",6.8,4.42,5,1.31,12.29,0.0,0.0,-6.8,-6.8,tidak,tidak
+"Sudut arah pada 3 m, trim 0 (°)",2.6,1.69,5,0.5,4.7,0.0,0.0,-2.6,-2.6,tidak,tidak
+Sisi dan sudut arah dengan trim,,,0,,,,,,,,
+Sudut putar pada perintah putar tetap (°),360.0,,5,,,360.0,360.24,-0.0,0.24,,

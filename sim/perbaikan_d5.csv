@@ -1,0 +1,3 @@
+model,eps_persen,sisi_prediksi_cm,uji_rerata_cm,galat_rerata_cm,rmse_uji_cm
+B1 tanpa perbaikan,0.0,0.0,6.75,6.75,7.12
+"B1 + eps dari percobaan 1, 3, 5",0.285,6.83,6.75,-0.08,2.25
