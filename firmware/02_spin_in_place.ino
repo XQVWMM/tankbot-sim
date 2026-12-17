@@ -1,18 +1,15 @@
-// Putar 360 derajat di tempat (berlawanan jarum jam)
-// TankBot ESP32 + DRV8833, open loop (tanpa encoder). Serial Monitor 115200 baud.
-// Diulang terus, dengan jeda 6 detik sebelum setiap putaran.
 #include <math.h>
 
-const int AIN1 = 26, AIN2 = 27;  // motor kiri
-const int BIN1 = 33, BIN2 = 32;  // motor kanan
+const int AIN1 = 26, AIN2 = 27;
+const int BIN1 = 33, BIN2 = 32;
 const int STBY = 25;
 
-const float B    = 0.20f;  // lebar trek efektif (m). CONTOH, ganti dengan hasil uji putar
-const float VMAX = 0.30f;  // kecepatan maks per trek (m/s). CONTOH, ganti
-const float DT   = 0.01f;  // s
-const int PWM_MIN = 100;   // PWM terkecil agar motor mau berputar
+const float B    = 0.20f;
+const float VMAX = 0.30f;
+const float DT   = 0.01f;
+const int PWM_MIN = 100;
 
-bool gerakkan = false;     // false = hitung saja, true = motor ikut bergerak
+bool gerakkan = false;
 
 struct Pose { float x, y, th; };
 
@@ -38,7 +35,7 @@ void stepRobot(Pose &p, float v, float w) {
 
   if (gerakkan) {
     motor(AIN1, AIN2, vL);
-    motor(BIN2, BIN1, vR);  // motor kanan terpasang terbalik: maju = BIN2
+    motor(BIN2, BIN1, vR);
     delay((int)(DT * 1000));
   }
 
@@ -50,10 +47,10 @@ void stepRobot(Pose &p, float v, float w) {
 }
 
 bool jalankan(Pose &p) {
-  const float W = 2.0f;          // rad/s
-  const float DETIK_PUTAR = 2.05f;  // lama putar robot (detik)
-  int n = (int)(2 * PI / W / DT + 0.5f);                  // model: 360 derajat
-  if (gerakkan) n = (int)(DETIK_PUTAR / DT + 0.5f);       // robot: 170 langkah
+  const float W = 2.0f;
+  const float DETIK_PUTAR = 2.05f;
+  int n = (int)(2 * PI / W / DT + 0.5f);
+  if (gerakkan) n = (int)(DETIK_PUTAR / DT + 0.5f);
   for (int i = 0; i < n; i++) stepRobot(p, 0, W);
   berhenti();
   return true;
@@ -69,13 +66,12 @@ void setup() {
   Serial.begin(115200);
   delay(1000);
 
-  // Cek mandiri: simulasikan dulu dengan motor diam
   gerakkan = false;
   Pose sim = {0, 0, 0};
   bool pass = jalankan(sim) && (fabsf(sim.x) < 0.001f && fabsf(sim.y) < 0.001f && fabsf(sim.th) < 0.02f);
   Serial.printf("Model: x=%.3f y=%.3f th=%.1f deg -> %s\n",
                 sim.x, sim.y, sim.th * RAD_TO_DEG, pass ? "LULUS" : "GAGAL");
-  gerakkan = pass;  // motor hanya jalan kalau cek mandiri lulus
+  gerakkan = pass;
 }
 
 void loop() {
