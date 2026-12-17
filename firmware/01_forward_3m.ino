@@ -1,17 +1,17 @@
-// Maju lurus (tes 5 detik)
+// Maju lurus 3 meter
 // TankBot ESP32 + DRV8833, open loop (tanpa encoder). Serial Monitor 115200 baud.
-// Diulang terus, dengan jeda 5 detik sebelum setiap putaran.
+// Diulang terus, dengan jeda 25 detik sebelum setiap putaran.
 #include <math.h>
 
 const int AIN1 = 26, AIN2 = 27;  // motor kiri
 const int BIN1 = 33, BIN2 = 32;  // motor kanan
 const int STBY = 25;
 
-const float B    = 0.20f;  // lebar trek efektif (m). CONTOH, ganti dengan hasil uji putar
+const float B    = 0.20f;  // lebar trek efektif (m). CONTOH, ganti sesuai hasil uji putar
 const float VMAX = 0.60f;  // makin besar = PWM makin kecil = motor makin pelan
-const float DT   = 0.01f;  // s
-const int PWM_MIN = 100;   // PWM terkecil agar motor mau berputar
-const int LANGKAH = 577;   // 500 = 5 s. Untuk 3 m: 500 * 3 / jarak hasil tes (m)
+const float DT   = 0.01f;  // sekon
+const int PWM_MIN = 100;   // PWM terkecil agar motor putar
+const int LANGKAH = 577;   // 577 = 5.7 s.
 
 bool gerakkan = true;      // false = hitung saja, true = motor ikut bergerak
 
@@ -68,9 +68,9 @@ void setup() {
 
 void loop() {
   berhenti();
-  Serial.println("Mulai 5 detik lagi");
+  Serial.println("Mulai 25 detik lagi");
   delay(25000);
   Pose p = {0, 0, 0};
   jalankan(p);
-  Serial.println("SELESAI, diulang lagi");
+  Serial.println("Mengulangi,,,");
 }
