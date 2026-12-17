@@ -18,8 +18,6 @@ from scipy.stats import t as tdist
 from .kinematics import TrackCal, track_speed
 
 TRIM_MODE = "right_plus"
-# ASUMSI cara trim bekerja: 'right_plus' -> PWM kanan += trim, PWM kiri -= trim.
-# GANTI sesuai firmware Enrichment 1 (mis. trim hanya pada satu sisi).
 
 
 def apply_trim(pwm, trim, mode=TRIM_MODE):
