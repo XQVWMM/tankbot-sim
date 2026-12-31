@@ -41,7 +41,7 @@ def sudut_arah(x_cm, s_cm=300.0):
     return math.degrees(2 * x_cm / s_cm)
 
 
-# Perintah setara firmware robot nyata (01_forward_3m.ino, 02_spin_in_place.ino, sketch_oct10a.ino): kecepatan rata-rata
+# Perintah setara firmware robot nyata (01_forward_3m.ino, 02_spin_in_place.ino, 03_circle_d_80cm.ino): kecepatan rata-rata
 # = target / durasi perintah, karena peta PWM -> kecepatan belum diukur. Gazebo dijalankan dengan nilai yang sama.
 V_LURUS, W_PUTAR, V_LINGKARAN = 3.0 / 5.77, 2 * math.pi / 2.05, math.pi * 0.80 / 4.75
 
